@@ -1,0 +1,30 @@
+# виртуалки, кеши, IDE
+.venv
+venv
+__pycache__/
+*.py[cod]
+*$py.class
+.git
+.gitignore
+.idea
+.vscode
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.tox/
+.ipynb_checkpoints
+.cache/
+
+# артефакты и логи
+dist/
+build/
+*.log
+.coverage
+coverage.*
+
+# OS и прочее
+.DS_Store
+
+# env-файлы и секреты (Compose их всё равно подхватит с хоста)
+.env
+.env.*
