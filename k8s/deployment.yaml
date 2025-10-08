@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chessai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chessai
+  template:
+    metadata:
+      labels:
+        app: chessai
+    spec:
+      containers:
+      - name: api
+        image: h_d_s_chessai-app:latest
+        ports:
+        - containerPort: 8080

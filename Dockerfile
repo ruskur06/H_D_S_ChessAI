@@ -1,11 +1,11 @@
 FROM python:3.13-slim
 WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 
-# ставим зависимости ПЕРЕД копированием всего проекта
 COPY requirements.txt /app/
 RUN pip install --no-cache-dir -r /app/requirements.txt
 
-COPY . /app
+COPY app /app/app
 EXPOSE 8080
-CMD ["python", "main.py"]
+CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","8080"]
 
