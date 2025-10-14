@@ -42,7 +42,7 @@ curl http://127.0.0.1:18080/health
 app/
   ├─ api/       # роуты
   ├─ core/      # конфиг/утилиты
-  ├─ db/        # БД (если понадобится)
+  ├─ db/        # БД 
   ├─ schemas/   # pydantic-схемы
   └─ main.py    # точка входа FastAPI
 k8s/

@@ -1,7 +1,17 @@
 from fastapi import FastAPI
 
-app = FastAPI()
+from app.api.routers.health import router as health_router
+from app.api.routers.videos import router as video_router
 
-@app.get("/health")
-def health():
-    return {"status": "ok"}
+def create_app() -> FastAPI:
+    app = FastAPI(title="ChessAI HDS API")
+    app.include_router(health_router)
+    app.include_router(video_router)
+    return app
+
+
+app = create_app()
+
+
+
+
